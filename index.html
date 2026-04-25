@@ -4,653 +4,1011 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Margareth Almeida | Neuropsicopedagoga</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --blue:     #1D6FA4;
-  --blue-mid: #3B9DD2;
-  --blue-lt:  #A8D8F0;
-  --red:      #D94F4F;
-  --yellow:   #F5C518;
-  --green:    #4CAF7D;
-  --purple:   #8B5CF6;
-  --cream:    #F7F9FC;
-  --dark:     #152238;
-  --mid:      #3A536B;
-  --soft:     #E8F4FD;
+  --navy:    #0f2942;
+  --navy2:   #1a3a52;
+  --navy3:   #234d6a;
+  --teal:    #2a7f8a;
+  --teal-lt: #4ca3ad;
+  --sky:     #c8e6ec;
+  --sky-lt:  #eaf4f6;
+  --cream:   #f6f4ef;
+  --warm:    #e8e3da;
+  --red:     #b84a42;
+  --amber:   #c07b2e;
+  --green:   #2a7a5e;
+  --purple:  #5a4a8a;
+  --white:   #ffffff;
+  --ink:     #0f1f2e;
+  --ink2:    #3a5268;
+  --ink3:    #6a8496;
+  --border:  rgba(15,41,66,0.10);
+  --border2: rgba(15,41,66,0.06);
 }
 
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: 'Nunito', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   background: var(--cream);
-  color: var(--dark);
+  color: var(--ink);
   overflow-x: hidden;
-  cursor: none;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-/* ─── CUSTOM CURSOR ─── */
-#cursor {
-  position: fixed; top: 0; left: 0; z-index: 9999;
-  width: 22px; height: 22px;
-  background: var(--yellow);
-  border-radius: 50%;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  transition: background 0.3s;
-  transform: translate(-50%, -50%);
-  will-change: transform;
-}
-#cursor-trail {
-  position: fixed; top: 0; left: 0; z-index: 9998;
-  width: 40px; height: 40px;
-  border: 2px solid var(--blue-mid);
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0.5;
-  transform: translate(-50%, -50%);
-  will-change: transform;
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--cream); }
+::-webkit-scrollbar-thumb { background: var(--navy3); border-radius: 10px; }
+
+/* ─── TOPBAR ─── */
+.topbar {
+  background: var(--navy);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem;
+  height: 58px;
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
-/* ─── CANVAS DINOS ─── */
-#bg-canvas {
-  position: fixed; inset: 0;
-  width: 100vw; height: 100vh;
-  pointer-events: none;
-  z-index: 0;
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
 }
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-lt) 100%);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.logo-icon svg { width: 20px; height: 20px; }
+.logo-text-wrap { display: flex; flex-direction: column; }
+.logo-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 15px; color: var(--white);
+  letter-spacing: 0.01em; line-height: 1.2;
+}
+.logo-role { font-size: 10px; color: rgba(200,230,236,0.65); letter-spacing: 0.06em; text-transform: uppercase; }
 
-/* ─── PUZZLE PARTICLES ─── */
-.puzzle-float {
-  position: fixed;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  animation: puzzleRise linear infinite;
+nav { display: flex; align-items: center; gap: 2rem; }
+nav a {
+  font-size: 13px; font-weight: 400;
+  color: rgba(200,230,236,0.70);
+  text-decoration: none; letter-spacing: 0.02em;
+  transition: color 0.2s;
+  position: relative;
 }
-@keyframes puzzleRise {
-  0%   { opacity: 0; transform: translateY(0) rotate(0deg); }
-  10%  { opacity: 0.55; }
-  90%  { opacity: 0.45; }
-  100% { opacity: 0; transform: translateY(-105vh) rotate(540deg); }
+nav a::after {
+  content: '';
+  position: absolute; bottom: -4px; left: 0; right: 0;
+  height: 1px; background: var(--teal-lt);
+  transform: scaleX(0); transition: transform 0.25s;
 }
+nav a:hover { color: var(--white); }
+nav a:hover::after { transform: scaleX(1); }
+nav a.active { color: var(--white); }
+nav a.active::after { transform: scaleX(1); }
 
-/* ─── HEADER ─── */
-header {
-  position: relative; z-index: 10;
-  background: linear-gradient(150deg, var(--blue) 0%, #0D4A75 55%, #09334F 100%);
+.nav-cta {
+  background: var(--teal);
+  color: var(--white) !important;
+  padding: 7px 18px;
+  border-radius: 20px;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  transition: background 0.2s !important;
+}
+.nav-cta::after { display: none !important; }
+.nav-cta:hover { background: var(--teal-lt) !important; }
+
+/* ─── HERO ─── */
+.hero {
+  background: var(--navy);
+  padding: 4rem 3rem 3.5rem;
+  position: relative;
   overflow: hidden;
-  padding-bottom: 0;
 }
 
-.top-ribbon {
-  display: flex; align-items: center; justify-content: center;
-  gap: 0.5rem;
-  background: var(--yellow);
-  padding: 0.45rem 1rem;
-  font-family: 'Baloo 2', cursive;
-  font-weight: 800; font-size: 0.78rem;
-  color: var(--dark); letter-spacing: 0.08em; text-transform: uppercase;
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
 }
-.ribbon-dots { display: flex; gap: 5px; }
-.ribbon-dot {
-  width: 10px; height: 10px; border-radius: 50%;
-  animation: dotBounce 1.4s ease-in-out infinite;
-}
-.ribbon-dot:nth-child(1){ background:var(--blue);   animation-delay:0s; }
-.ribbon-dot:nth-child(2){ background:var(--red);    animation-delay:0.2s; }
-.ribbon-dot:nth-child(3){ background:var(--green);  animation-delay:0.4s; }
-.ribbon-dot:nth-child(4){ background:var(--purple); animation-delay:0.6s; }
-@keyframes dotBounce {
-  0%,100%{ transform:scaleY(1); }
-  50%{ transform:scaleY(1.7); }
+.hero-bg-glow {
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(42,127,138,0.15) 0%, transparent 70%);
+  pointer-events: none;
 }
 
-.header-body {
-  display: flex; flex-direction: column; align-items: center;
-  padding: 3rem 1.5rem 5rem;
-  position: relative;
+.hero-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; gap: 3rem; align-items: center;
+  position: relative; z-index: 1;
 }
 
-.puzzle-ring {
-  position: relative;
-  width: 130px; height: 130px;
-  margin-bottom: 1.8rem;
-  animation: spinSlow 18s linear infinite;
+.hero-content { flex: 1; }
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: 0.10em; text-transform: uppercase;
+  color: var(--teal-lt);
+  margin-bottom: 1.2rem;
 }
-@keyframes spinSlow { to { transform: rotate(360deg); } }
-
-.puzzle-ring svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35)); }
-
-.avatar-center {
-  position: absolute; inset: 18px;
-  background: var(--yellow);
-  border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 2.8rem;
-  border: 4px solid white;
-  animation: spinSlow 18s linear infinite reverse;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+.eyebrow-line {
+  width: 28px; height: 1px; background: var(--teal-lt);
 }
 
-header h1 {
-  font-family: 'Baloo 2', cursive;
-  font-size: clamp(2rem, 5vw, 3.2rem);
-  font-weight: 800;
-  color: white;
+.hero h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+  font-weight: 400;
+}
+.hero h1 em {
+  font-style: italic;
+  color: var(--sky);
+}
+
+.hero-desc {
+  font-size: 15px; font-weight: 300;
+  color: rgba(200,230,236,0.70);
+  max-width: 480px; line-height: 1.7;
+  margin-bottom: 2rem;
+}
+
+.hero-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.hero-tag {
+  font-size: 11px; font-weight: 500;
+  color: rgba(200,230,236,0.80);
+  border: 1px solid rgba(200,230,236,0.18);
+  padding: 5px 14px; border-radius: 20px;
+  letter-spacing: 0.03em;
+  transition: border-color 0.2s, color 0.2s;
+}
+.hero-tag:hover {
+  border-color: var(--teal-lt);
+  color: var(--white);
+}
+
+.hero-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 16px;
+  padding: 2rem;
   text-align: center;
-  line-height: 1.1;
-  text-shadow: 0 3px 16px rgba(0,0,0,0.4);
-}
-header h1 em { font-style: normal; color: var(--yellow); }
-
-.header-role {
-  margin-top: 0.6rem;
-  font-size: 1rem; font-weight: 600;
-  color: rgba(255,255,255,0.82);
-  text-align: center; letter-spacing: 0.04em;
+  flex-shrink: 0;
+  width: 220px;
+  backdrop-filter: blur(10px);
 }
 
-.tag-row {
-  display: flex; flex-wrap: wrap; gap: 0.6rem;
-  justify-content: center; margin-top: 1.6rem;
+.avatar {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--navy3), var(--teal));
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.2rem;
+  border: 2px solid rgba(76,163,173,0.35);
 }
-.tag {
-  padding: 0.38rem 1rem; border-radius: 50px;
-  font-size: 0.82rem; font-weight: 800; letter-spacing: 0.04em;
-  border: 2px solid rgba(255,255,255,0.25);
-  backdrop-filter: blur(6px);
-  transition: transform 0.25s, filter 0.25s;
-}
-.tag:hover { transform: scale(1.08); filter: brightness(1.15); }
-.tag-blue   { background: rgba(29,111,164,0.7); color: white; }
-.tag-red    { background: var(--red);    color: white;       border-color: var(--red); }
-.tag-yellow { background: var(--yellow); color: var(--dark); border-color: var(--yellow); }
-.tag-green  { background: var(--green);  color: white;       border-color: var(--green); }
-.tag-purple { background: var(--purple); color: white;       border-color: var(--purple); }
 
-.wave-wrap { line-height: 0; position: relative; z-index: 2; }
-.wave-wrap svg { display:block; width:100%; }
-
-/* ─── STAT STRIP ─── */
-.stat-strip {
-  position: relative; z-index: 5;
-  display: flex; flex-wrap: wrap;
-  background: white;
-  border-bottom: 3px solid var(--soft);
-  box-shadow: 0 4px 24px rgba(29,111,164,0.10);
+.hero-card-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 16px; color: var(--white);
+  margin-bottom: 4px;
 }
-.stat-item {
-  flex: 1; min-width: 160px;
-  display: flex; flex-direction: column; align-items: center;
-  padding: 1.4rem 1rem;
-  border-right: 1px solid var(--soft);
-  transition: background 0.25s;
+.hero-card-title {
+  font-size: 11px; color: rgba(200,230,236,0.55);
+  line-height: 1.5; letter-spacing: 0.02em;
 }
-.stat-item:last-child { border-right: none; }
-.stat-item:hover { background: var(--soft); }
-.stat-icon { font-size: 1.9rem; margin-bottom: 0.3rem; }
-.stat-label { font-family:'Baloo 2',cursive; font-weight:800; font-size:0.9rem; color:var(--blue); }
-.stat-sub { font-size:0.75rem; color:var(--mid); }
 
-/* ─── MAIN ─── */
-main {
-  position: relative; z-index: 5;
-  max-width: 1240px; margin: 0 auto;
+.hero-divider {
+  width: 30px; height: 1px;
+  background: rgba(200,230,236,0.20);
+  margin: 1rem auto;
+}
+
+.hero-card-cred {
+  font-size: 11px; color: var(--teal-lt);
+  font-weight: 500;
+}
+
+/* ─── STATS ─── */
+.stats-strip {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+}
+.stat-cell {
+  flex: 1; padding: 1.2rem 1rem;
+  text-align: center;
+  border-right: 1px solid var(--border2);
+  transition: background 0.2s;
+}
+.stat-cell:last-child { border-right: none; }
+.stat-cell:hover { background: var(--sky-lt); }
+.stat-icon { font-size: 1.4rem; margin-bottom: 4px; }
+.stat-label { font-size: 12px; font-weight: 600; color: var(--navy2); letter-spacing: 0.01em; }
+.stat-sub { font-size: 10px; color: var(--ink3); margin-top: 2px; }
+
+/* ─── MAIN LAYOUT ─── */
+.page-body {
+  max-width: 1100px; margin: 0 auto;
   padding: 3rem 1.5rem 5rem;
-}
-
-.section-head { text-align: center; margin-bottom: 0.5rem; }
-.section-head h2 {
-  font-family: 'Baloo 2', cursive;
-  font-size: clamp(1.6rem, 3vw, 2.2rem);
-  font-weight: 800; color: var(--blue);
-}
-.section-head p { color: var(--mid); font-size: 0.95rem; margin-top: 0.3rem; }
-
-.color-bar { display: flex; justify-content: center; gap: 6px; margin: 0.8rem 0 2.5rem; }
-.color-bar span { height: 5px; border-radius: 3px; }
-.color-bar span:nth-child(1){ width:55px; background:var(--blue); }
-.color-bar span:nth-child(2){ width:35px; background:var(--red); }
-.color-bar span:nth-child(3){ width:45px; background:var(--yellow); }
-.color-bar span:nth-child(4){ width:30px; background:var(--green); }
-
-/* ─── ARTICLE GRID ─── */
-.articles-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 2rem;
+  grid-template-columns: 1fr 260px;
+  gap: 3rem;
+  align-items: start;
 }
+
+/* ─── ARTICLES COLUMN ─── */
+.section-label {
+  font-size: 11px; font-weight: 600;
+  color: var(--ink3); letter-spacing: 0.10em; text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+.section-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.7rem; color: var(--navy); font-weight: 400;
+  margin-bottom: 0.4rem;
+}
+.section-desc {
+  font-size: 13px; color: var(--ink3);
+  margin-bottom: 2rem;
+}
+.section-rule {
+  display: flex; gap: 5px; margin-bottom: 2rem;
+}
+.section-rule span { height: 2px; border-radius: 2px; }
+.section-rule span:nth-child(1){ width:40px; background:var(--navy); }
+.section-rule span:nth-child(2){ width:20px; background:var(--teal); }
+.section-rule span:nth-child(3){ width:30px; background:var(--amber); }
+
+/* Filter tabs */
+.filter-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.filter-tab {
+  font-size: 12px; font-weight: 500;
+  color: var(--ink3);
+  border: 1px solid var(--border);
+  background: var(--white);
+  padding: 6px 14px; border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+.filter-tab:hover, .filter-tab.active {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+}
+
+/* Article cards */
+.articles-list { display: flex; flex-direction: column; gap: 0; }
 
 .article-card {
-  background: white; border-radius: 20px; overflow: hidden;
-  box-shadow: 0 4px 22px rgba(29,111,164,0.09);
-  display: flex; flex-direction: column;
-  border-top: 6px solid var(--c, var(--blue));
-  opacity: 0; transform: translateY(28px);
-  transition: opacity 0.55s ease, transform 0.55s ease, box-shadow 0.35s;
+  background: var(--white);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  display: flex;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.25s, border-color 0.25s;
 }
 .article-card.visible { opacity: 1; transform: translateY(0); }
 .article-card:hover {
-  transform: translateY(-10px) scale(1.015);
-  box-shadow: 0 20px 50px rgba(29,111,164,0.18);
+  box-shadow: 0 8px 32px rgba(15,41,66,0.10);
+  border-color: var(--border);
 }
 
-.card-c-blue   { --c: var(--blue); }
-.card-c-red    { --c: var(--red); }
-.card-c-yellow { --c: var(--yellow); }
-.card-c-green  { --c: var(--green); }
-.card-c-purple { --c: var(--purple); }
+.card-accent {
+  width: 4px; flex-shrink: 0;
+  background: var(--teal);
+}
+.card-accent.red    { background: var(--red); }
+.card-accent.amber  { background: var(--amber); }
+.card-accent.green  { background: var(--green); }
+.card-accent.purple { background: var(--purple); }
+.card-accent.teal   { background: var(--teal); }
+.card-accent.navy   { background: var(--navy); }
 
-.card-thumb {
-  height: 155px;
-  background: linear-gradient(140deg, var(--c, var(--blue)) 0%, #fff 160%);
+.card-inner {
+  padding: 1.4rem 1.6rem;
+  flex: 1;
+  display: flex; gap: 1.2rem; align-items: flex-start;
+}
+
+.card-icon {
+  width: 44px; height: 44px; flex-shrink: 0;
+  border-radius: 10px;
   display: flex; align-items: center; justify-content: center;
-  position: relative; overflow: hidden;
+  font-size: 1.3rem;
+  margin-top: 2px;
 }
-.thumb-dots {
-  position: absolute; inset: 0;
-  background-image: radial-gradient(rgba(255,255,255,0.3) 2px, transparent 2px);
-  background-size: 20px 20px;
+.card-icon.bg-sky    { background: var(--sky-lt); }
+.card-icon.bg-red    { background: #fdf0ef; }
+.card-icon.bg-amber  { background: #fdf5e8; }
+.card-icon.bg-green  { background: #eaf5f0; }
+.card-icon.bg-purple { background: #f2effe; }
+.card-icon.bg-teal   { background: #e8f6f7; }
+.card-icon.bg-navy   { background: #eaf1f6; }
+
+.card-text { flex: 1; }
+.card-meta {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 6px;
 }
-.thumb-emoji {
-  font-size: 4rem; position: relative; z-index: 1;
-  animation: thumbFloat 3.5s ease-in-out infinite;
-  filter: drop-shadow(0 6px 12px rgba(0,0,0,0.15));
+.card-category {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--ink3);
 }
-.article-card:nth-child(2) .thumb-emoji { animation-delay: 0.4s; }
-.article-card:nth-child(3) .thumb-emoji { animation-delay: 0.8s; }
-.article-card:nth-child(4) .thumb-emoji { animation-delay: 1.2s; }
-.article-card:nth-child(5) .thumb-emoji { animation-delay: 0.6s; }
-.article-card:nth-child(6) .thumb-emoji { animation-delay: 1.0s; }
-.article-card:nth-child(7) .thumb-emoji { animation-delay: 0.2s; }
-.article-card:nth-child(8) .thumb-emoji { animation-delay: 0.9s; }
-.article-card:nth-child(9) .thumb-emoji { animation-delay: 1.5s; }
-@keyframes thumbFloat {
-  0%,100%{ transform: translateY(0) rotate(-4deg); }
-  50%    { transform: translateY(-12px) rotate(4deg); }
+.card-date { font-size: 10px; color: var(--ink3); }
+.card-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--border); }
+
+.card-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.05rem; font-weight: 400; color: var(--ink);
+  line-height: 1.4; margin-bottom: 0.5rem;
+  transition: color 0.2s;
+}
+.article-card:hover .card-title { color: var(--navy); }
+
+.card-excerpt {
+  font-size: 13px; color: var(--ink3);
+  line-height: 1.6; margin-bottom: 0.9rem;
 }
 
-.card-body {
-  padding: 1.4rem 1.5rem 1.6rem;
-  display: flex; flex-direction: column; flex: 1;
+.card-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600;
+  color: var(--teal); text-decoration: none;
+  letter-spacing: 0.02em;
+  transition: gap 0.2s, color 0.2s;
 }
-.card-body h3 {
-  font-family: 'Baloo 2', cursive;
-  font-size: 1.05rem; font-weight: 800;
-  color: var(--dark); line-height: 1.35; margin-bottom: 0.7rem;
+.card-link:hover { color: var(--navy); gap: 10px; }
+.card-link svg {
+  width: 13px; height: 13px;
+  stroke: currentColor; fill: none; stroke-width: 2.5;
 }
-.card-body p {
-  font-size: 0.88rem; color: var(--mid);
-  line-height: 1.65; flex: 1; margin-bottom: 1.3rem;
+
+/* ─── SIDEBAR ─── */
+.sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+
+.side-widget {
+  background: var(--white);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  overflow: hidden;
 }
-.card-btn {
-  display: inline-flex; align-items: center; gap: 0.45rem;
-  padding: 0.52rem 1.15rem;
-  background: var(--c, var(--blue)); color: white;
-  text-decoration: none; border-radius: 50px;
-  font-weight: 800; font-size: 0.85rem; align-self: flex-start;
-  transition: filter 0.2s, transform 0.2s;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+.side-widget-head {
+  padding: 1rem 1.2rem 0.8rem;
+  border-bottom: 1px solid var(--border2);
 }
-.card-btn:hover { filter: brightness(1.12); transform: scale(1.06); }
-.card-btn svg { width:13px; height:13px; stroke:white; fill:none; stroke-width:2.5; }
+.side-widget-title {
+  font-size: 11px; font-weight: 600;
+  color: var(--ink3); letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.side-widget-body { padding: 0.8rem 1.2rem 1rem; }
+
+/* Topic pills */
+.topics-list { display: flex; flex-direction: column; gap: 6px; }
+.topic-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 10px;
+  background: var(--sky-lt);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.topic-row:hover { background: var(--sky); }
+.topic-name { font-size: 12px; color: var(--navy2); font-weight: 500; }
+.topic-count {
+  font-size: 10px; color: var(--teal);
+  background: rgba(42,127,138,0.10);
+  padding: 2px 7px; border-radius: 10px;
+  font-weight: 600;
+}
+
+/* Author bio */
+.author-bio {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 1.4rem;
+  text-align: center;
+}
+.bio-avatar {
+  width: 60px; height: 60px;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.6rem;
+  margin-bottom: 0.9rem;
+  border: 2px solid var(--sky);
+}
+.bio-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1rem; color: var(--navy); font-weight: 400;
+  margin-bottom: 4px;
+}
+.bio-role { font-size: 11px; color: var(--ink3); line-height: 1.5; margin-bottom: 1rem; }
+.bio-divider { width: 24px; height: 1px; background: var(--border); margin: 0 auto 1rem; }
+.bio-text { font-size: 12px; color: var(--ink2); line-height: 1.65; }
+
+/* Instagram CTA */
+.insta-widget {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy3) 100%);
+  border-radius: 12px;
+  padding: 1.4rem;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.insta-widget-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1rem; color: var(--white);
+  margin-bottom: 6px; font-weight: 400;
+}
+.insta-widget-desc { font-size: 11px; color: rgba(200,230,236,0.65); line-height: 1.6; margin-bottom: 1.1rem; }
+.insta-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, #8a3ab9, #e95950, #fcaf45);
+  color: white; text-decoration: none;
+  padding: 9px 20px; border-radius: 20px;
+  font-size: 12px; font-weight: 600;
+  transition: opacity 0.2s, transform 0.2s;
+  letter-spacing: 0.02em;
+}
+.insta-btn:hover { opacity: 0.90; transform: scale(1.03); }
+
+/* Popular articles */
+.popular-list { display: flex; flex-direction: column; }
+.popular-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border2);
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.popular-item:last-child { border-bottom: none; padding-bottom: 0; }
+.popular-num {
+  font-size: 10px; font-weight: 700;
+  color: var(--teal-lt); min-width: 16px;
+  margin-top: 2px;
+}
+.popular-title {
+  font-size: 12px; color: var(--ink2);
+  line-height: 1.5;
+  transition: color 0.2s;
+}
+.popular-item:hover .popular-title { color: var(--navy); }
 
 /* ─── FOOTER ─── */
 footer {
-  position: relative; z-index: 5;
-  background: var(--dark); color: white;
-  text-align: center; padding: 3rem 1rem 2rem;
+  background: var(--navy);
+  padding: 3rem 3rem 2rem;
+  margin-top: 2rem;
 }
-.footer-name { font-family: 'Baloo 2', cursive; font-size: 1.8rem; font-weight: 800; color: var(--yellow); }
-.footer-title { font-size: 0.9rem; opacity: 0.65; margin-bottom: 1.4rem; }
-.insta-btn {
-  display: inline-flex; align-items: center; gap: 0.5rem;
-  padding: 0.65rem 1.6rem;
-  background: linear-gradient(135deg, #8a3ab9, #e95950, #fcaf45);
-  color: white; text-decoration: none; border-radius: 50px;
-  font-weight: 800; font-size: 0.92rem;
-  transition: transform 0.2s, filter 0.2s;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.25);
+.footer-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 2rem; flex-wrap: wrap;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
 }
-.insta-btn:hover { transform: scale(1.06); filter: brightness(1.1); }
-.footer-copy { margin-top: 1.8rem; font-size: 0.75rem; opacity: 0.35; }
+.footer-brand { }
+.footer-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.5rem; color: var(--white);
+  margin-bottom: 4px; font-weight: 400;
+}
+.footer-role { font-size: 12px; color: rgba(200,230,236,0.55); letter-spacing: 0.04em; margin-bottom: 1rem; }
+.footer-links-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.footer-link {
+  font-size: 12px; color: rgba(200,230,236,0.60);
+  text-decoration: none; transition: color 0.2s;
+}
+.footer-link:hover { color: var(--white); }
 
-@media (max-width: 680px) {
-  header h1 { font-size: 1.8rem; }
-  .articles-grid { grid-template-columns: 1fr; }
-  .stat-strip { flex-direction: column; }
-  .stat-item { border-right: none; border-bottom: 1px solid var(--soft); }
+.footer-copy {
+  max-width: 1100px; margin: 1.5rem auto 0;
+  font-size: 11px; color: rgba(200,230,236,0.28);
+  text-align: center;
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 880px) {
+  .page-body { grid-template-columns: 1fr; }
+  .sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .insta-widget { grid-column: span 2; }
+  .topbar { padding: 0 1.5rem; }
+  .hero { padding: 3rem 1.5rem 2.5rem; }
+  .hero-inner { flex-direction: column; gap: 2rem; }
+  .hero-card { width: 100%; max-width: 260px; align-self: center; }
+  footer { padding: 2.5rem 1.5rem 1.5rem; }
+}
+@media (max-width: 580px) {
+  nav { display: none; }
+  .stats-strip { flex-wrap: wrap; }
+  .stat-cell { min-width: 50%; border-right: none; border-bottom: 1px solid var(--border2); }
+  .sidebar { grid-template-columns: 1fr; }
+  .insta-widget { grid-column: span 1; }
+  .card-inner { flex-direction: column; gap: 0.8rem; }
+  .card-icon { display: none; }
 }
 </style>
 </head>
 <body>
 
-<div id="cursor"></div>
-<div id="cursor-trail"></div>
-<canvas id="bg-canvas"></canvas>
-<div id="puzzle-container"></div>
-
-<!-- ══ HEADER ══ -->
-<header>
-  <div class="top-ribbon">
-    <div class="ribbon-dots">
-      <div class="ribbon-dot"></div><div class="ribbon-dot"></div>
-      <div class="ribbon-dot"></div><div class="ribbon-dot"></div>
-    </div>
-    &nbsp; Especialista em Neurodivergência · TEA · TDAH &nbsp;
-    <div class="ribbon-dots">
-      <div class="ribbon-dot"></div><div class="ribbon-dot"></div>
-      <div class="ribbon-dot"></div><div class="ribbon-dot"></div>
-    </div>
-  </div>
-
-  <div class="header-body">
-    <div class="puzzle-ring">
-      <svg viewBox="0 0 130 130" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="65" cy="65" r="62" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
-        <path d="M65,3 A62,62 0 0,1 127,65" stroke="#1D6FA4" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <path d="M127,65 A62,62 0 0,1 65,127" stroke="#D94F4F" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <path d="M65,127 A62,62 0 0,1 3,65" stroke="#F5C518" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <path d="M3,65 A62,62 0 0,1 65,3" stroke="#4CAF7D" stroke-width="10" fill="none" stroke-linecap="round"/>
-        <circle cx="96" cy="14" r="5" fill="#1D6FA4" opacity="0.8"/>
-        <circle cx="116" cy="96" r="5" fill="#D94F4F" opacity="0.8"/>
-        <circle cx="34" cy="116" r="5" fill="#F5C518" opacity="0.8"/>
-        <circle cx="14" cy="34" r="5" fill="#4CAF7D" opacity="0.8"/>
+<!-- ══ TOPBAR ══ -->
+<header class="topbar">
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1" width="8" height="8" rx="2" fill="rgba(255,255,255,0.90)"/>
+        <rect x="11" y="1" width="8" height="8" rx="2" fill="rgba(255,255,255,0.55)"/>
+        <rect x="1" y="11" width="8" height="8" rx="2" fill="rgba(255,255,255,0.55)"/>
+        <rect x="11" y="11" width="8" height="8" rx="2" fill="rgba(255,255,255,0.75)"/>
       </svg>
-      <div class="avatar-center">🧠</div>
     </div>
-
-    <h1>Margareth <em>Almeida</em></h1>
-    <p class="header-role">Neuropsicopedagoga · Especialista em Neurodivergência</p>
-
-    <div class="tag-row">
-      <span class="tag tag-blue">🧩 TEA / Autismo</span>
-      <span class="tag tag-red">⚡ TDAH</span>
-      <span class="tag tag-green">🌈 Neurodivergência</span>
-      <span class="tag tag-purple">📚 Artigos</span>
-      <span class="tag tag-yellow">🦕 Brincar & Aprender</span>
+    <div class="logo-text-wrap">
+      <span class="logo-name">Margareth Almeida</span>
+      <span class="logo-role">Neuropsicopedagoga</span>
     </div>
-  </div>
-
-  <div class="wave-wrap">
-    <svg viewBox="0 0 1440 70" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-      <path d="M0,35 C200,70 400,0 600,35 C800,70 1000,5 1200,35 C1320,52 1390,42 1440,35 L1440,70 L0,70 Z" fill="#F7F9FC"/>
-    </svg>
-  </div>
+  </a>
+  <nav>
+    <a href="#artigos" class="active">Artigos</a>
+    <a href="#tea">TEA</a>
+    <a href="#tdah">TDAH</a>
+    <a href="#familias">Famílias</a>
+    <a href="https://www.instagram.com/oCentroeste" target="_blank" class="nav-cta">Instagram ↗</a>
+  </nav>
 </header>
 
-<!-- ══ STAT STRIP ══ -->
-<div class="stat-strip">
-  <div class="stat-item"><span class="stat-icon">🧩</span><span class="stat-label">TEA / Autismo</span><span class="stat-sub">Diagnóstico & Suporte</span></div>
-  <div class="stat-item"><span class="stat-icon">⚡</span><span class="stat-label">TDAH</span><span class="stat-sub">Identificação & Estratégias</span></div>
-  <div class="stat-item"><span class="stat-icon">🌈</span><span class="stat-label">Neurodivergência</span><span class="stat-sub">Inclusão na Infância</span></div>
-  <div class="stat-item"><span class="stat-icon">🦕</span><span class="stat-label">Brincar & Desenvolvimento</span><span class="stat-sub">Autonomia & Criatividade</span></div>
-  <div class="stat-item"><span class="stat-icon">💙</span><span class="stat-label">Apoio às Famílias</span><span class="stat-sub">Orientação & Acolhimento</span></div>
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-bg-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="eyebrow-line"></span>Neuropsicopedagogia · TEA · TDAH</div>
+      <h1>Informação séria para<br>famílias que cuidam de<br><em>crianças neurodivergentes</em></h1>
+      <p class="hero-desc">Artigos especializados sobre autismo, TDAH e neurodivergência na infância. Linguagem acessível, base científica, sem simplificações.</p>
+      <div class="hero-tags">
+        <span class="hero-tag">TEA / Autismo</span>
+        <span class="hero-tag">TDAH</span>
+        <span class="hero-tag">Neurodivergência</span>
+        <span class="hero-tag">Desenvolvimento infantil</span>
+        <span class="hero-tag">Apoio à família</span>
+        <span class="hero-tag">Diagnóstico</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="avatar">🧠</div>
+      <div class="hero-card-name">Margareth Almeida</div>
+      <div class="hero-card-title">Neuropsicopedagoga<br>Especialista em Neurodivergência</div>
+      <div class="hero-divider"></div>
+      <div class="hero-card-cred">TEA · TDAH · Infância</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ══ -->
+<div class="stats-strip">
+  <div class="stat-cell">
+    <div class="stat-icon">🧩</div>
+    <div class="stat-label">TEA / Autismo</div>
+    <div class="stat-sub">Diagnóstico & suporte</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-icon">⚡</div>
+    <div class="stat-label">TDAH</div>
+    <div class="stat-sub">Identificação & estratégias</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-icon">🌈</div>
+    <div class="stat-label">Neurodivergência</div>
+    <div class="stat-sub">Inclusão na infância</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-icon">🦕</div>
+    <div class="stat-label">Brincar & Desenvolvimento</div>
+    <div class="stat-sub">Autonomia & criatividade</div>
+  </div>
+  <div class="stat-cell">
+    <div class="stat-icon">💙</div>
+    <div class="stat-label">Apoio às famílias</div>
+    <div class="stat-sub">Orientação & acolhimento</div>
+  </div>
 </div>
 
-<!-- ══ MAIN ══ -->
-<main>
-  <div class="section-head">
-    <h2>Artigos & Reflexões</h2>
-    <p>Conteúdos especializados para famílias e educadores</p>
-  </div>
-  <div class="color-bar"><span></span><span></span><span></span><span></span></div>
+<!-- ══ BODY ══ -->
+<div class="page-body">
 
-  <div class="articles-grid">
+  <!-- ARTICLES -->
+  <main id="artigos">
+    <div class="section-label">Publicações</div>
+    <h2 class="section-title">Artigos & Reflexões</h2>
+    <p class="section-desc">Conteúdos especializados para famílias e educadores</p>
+    <div class="section-rule"><span></span><span></span><span></span></div>
 
-    <article class="article-card card-c-yellow">
-      <div class="card-thumb"><div class="thumb-dots"></div><span class="thumb-emoji">🧸</span></div>
-      <div class="card-body">
-        <h3>Autonomia no Brincar: Por que seu filho precisa fazer sozinho, mesmo que não seja perfeito</h3>
-        <p>Entenda a importância de incentivar a autonomia das crianças durante as brincadeiras e como isso impacta no desenvolvimento.</p>
-        <a class="card-btn" href="https://revistacreator.com.br/autonomia-no-brincar-por-que-seu-filho-precisa-fazer-sozinho-mesmo-que-nao-seja-perfeito/" target="_blank">Leia mais <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="todos">Todos</button>
+      <button class="filter-tab" data-filter="tea">TEA / Autismo</button>
+      <button class="filter-tab" data-filter="tdah">TDAH</button>
+      <button class="filter-tab" data-filter="familia">Família</button>
+      <button class="filter-tab" data-filter="desenvolvimento">Desenvolvimento</button>
+      <button class="filter-tab" data-filter="comportamento">Comportamento</button>
+    </div>
+
+    <div class="articles-list" id="articles-list">
+
+      <article class="article-card" data-category="familia tea">
+        <div class="card-accent navy"></div>
+        <div class="card-inner">
+          <div class="card-icon bg-navy">👨‍👩‍👧</div>
+          <div class="card-text">
+            <div class="card-meta">
+              <span class="card-category">Família & TEA</span>
+              <span class="card-dot"></span>
+              <span class="card-date">Abr 2026</span>
+            </div>
+            <h3 class="card-title">O papel da família no desenvolvimento de crianças com TEA</h3>
+            <p class="card-excerpt">Como o suporte familiar estruturado impacta diretamente no progresso e bem-estar de crianças no espectro autista — e o que as famílias podem fazer na prática.</p>
+            <a class="card-link" href="https://www.ocentroeste.com.br/2026/04/o-papel-da-familia-no-desenvolvimento.html" target="_blank">
+              Leia o artigo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-category="tdah tea">
+        <div class="card-accent red"></div>
+        <div class="card-inner">
+          <div class="card-icon bg-red">⚡</div>
+          <div class="card-text">
+            <div class="card-meta">
+              <span class="card-category">TDAH & TEA</span>
+              <span class="card-dot"></span>
+              <span class="card-date">Mar 2026</span>
+            </div>
+            <h3 class="card-title">TDAH ou Autismo: como diferenciar e por que muitas famílias se confundem</h3>
+            <p class="card-excerpt">Saiba quais são os sinais que ajudam a distinguir TDAH e autismo na infância e a importância do diagnóstico diferencial correto.</p>
+            <a class="card-link" href="https://revistacreator.com.br/tdah-ou-autismo/" target="_blank">
+              Leia o artigo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-category="tea tdah">
+        <div class="card-accent teal"></div>
+        <div class="card-inner">
+          <div class="card-icon bg-teal">🔍</div>
+          <div class="card-text">
+            <div class="card-meta">
+              <span class="card-category">Sinais & Diagnóstico</span>
+              <span class="card-dot"></span>
+              <span class="card-date">Fev 2026</span>
+            </div>
+            <h3 class="card-title">Sinais de autismo e TDAH na infância que passam despercebidos</h3>
+            <p class="card-excerpt">Conheça os sinais sutis que podem indicar autismo ou TDAH e por que é importante estar atento desde os primeiros anos de vida.</p>
+            <a class="card-link" href="https://influencenow.com.br/sinais-de-autismo-na-infancia-e-de-tdah-na-infancia-que-passam-despercebidos-e-por-que-isso-importa/" target="_blank">
+              Leia o artigo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-category="familia tea">
+        <div class="card-accent green"></div>
+        <div class="card-inner">
+          <div class="card-icon bg-green">💙</div>
+          <div class="card-text">
+            <div class="card-meta">
+              <span class="card-category">Família & Diagnóstico</span>
+              <span class="card-dot"></span>
+              <span class="card-date">Fev 2026</span>
+            </div>
+            <h3 class="card-title">Por que tantos pais sentem uma tristeza intensa ao receber o diagnóstico de TEA do filho</h3>
+            <p class="card-excerpt">Reflexões sobre o impacto emocional do diagnóstico e como atravessar essa fase de forma saudável, sem culpa e com informação.</p>
+            <a class="card-link" href="https://conexaoceo.com.br/por-que-tantos-pais-sentem-uma-tristeza-intensa-ao-receber-o-diagnostico-de-tea-do-filho/" target="_blank">
+              Leia o artigo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-category="desenvolvimento">
+        <div class="card-accent amber"></div>
+        <div class="card-inner">
+          <div class="card-icon bg-amber">🧸</div>
+          <div class="card-text">
+            <div class="card-meta">
+              <span class="card-category">Desenvolvimento</span>
+              <span class="card-dot"></span>
+              <span class="card-date">Jan 2026</span>
+            </div>
+            <h3 class="card-title">Autonomia no brincar: por que seu filho precisa fazer sozinho, mesmo que não seja perfeito</h3>
+            <p class="card-excerpt">A importância de incentivar a autonomia das crianças durante as brincadeiras e como isso impacta o desenvolvimento cognitivo e emocional.</p>
+            <a class="card-link" href="https://revistacreator.com.br/autonomia-no-brincar-por-que-seu-filho-precisa-fazer-sozinho-mesmo-que-nao-seja-perfeito/" target="_blank">
+              Leia o artigo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-category="desenvolvimento">
+        <div class="card-accent purple"></div>
+        <div class="card-inner">
+          <div class="card-icon bg-purple">🎮</div>
+          <div class="card-text">
+            <div class="card-meta">
+              <span class="card-category">Inclusão & Brincar</span>
+              <span class="card-dot"></span>
+              <span class="card-date">Jan 2026</span>
+            </div>
+            <h3 class="card-title">Brincar também é inclusão: por que nem todo brinquedo serve para toda criança</h3>
+            <p class="card-excerpt">Como adaptar brincadeiras e brinquedos para crianças neurodivergentes, promovendo inclusão real e desenvolvimento significativo.</p>
+            <a class="card-link" href="https://revistaimprensabrasil.com.br/brincar-tambem-e-inclusao-por-que-nem-todo-brinquedo-serve-para-toda-crianca/" target="_blank">
+              Leia o artigo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-category="desenvolvimento">
+        <div class="card-accent teal"></div>
+        <div class="card-inner">
+          <div class="card-icon bg-sky">🏠</div>
+          <div class="card-text">
+            <div class="card-meta">
+              <span class="card-category">Ambiente & Desenvolvimento</span>
+              <span class="card-dot"></span>
+              <span class="card-date">Dez 2025</span>
+            </div>
+            <h3 class="card-title">Como criar um ambiente de brincar seguro e estimulante para crianças neurodivergentes</h3>
+            <p class="card-excerpt">Dicas práticas para montar espaços que respeitem as necessidades sensoriais e cognitivas das crianças, em casa ou na escola.</p>
+            <a class="card-link" href="https://revistacreator.com.br/como-criar-um-ambiente-de-brincar-seguro-e-estimulante-para-criancas-neurodivergentes/" target="_blank">
+              Leia o artigo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-category="tea tdah">
+        <div class="card-accent red"></div>
+        <div class="card-inner">
+          <div class="card-icon bg-red">🌈</div>
+          <div class="card-text">
+            <div class="card-meta">
+              <span class="card-category">Neurodivergência</span>
+              <span class="card-dot"></span>
+              <span class="card-date">Fev 2026</span>
+            </div>
+            <h3 class="card-title">Neurodivergência: o que é, como identificar e como lidar na infância</h3>
+            <p class="card-excerpt">Um guia completo sobre neurodivergência, seus principais tipos e como apoiar o desenvolvimento saudável das crianças.</p>
+            <a class="card-link" href="https://www.jornalimpactodegoias.com/2026/02/neurodivergencia-o-que-e-como.html" target="_blank">
+              Leia o artigo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-category="tea tdah">
+        <div class="card-accent green"></div>
+        <div class="card-inner">
+          <div class="card-icon bg-green">🧩</div>
+          <div class="card-text">
+            <div class="card-meta">
+              <span class="card-category">TEA & TDAH</span>
+              <span class="card-dot"></span>
+              <span class="card-date">Mar 2026</span>
+            </div>
+            <h3 class="card-title">Autismo ou TDAH: como diferenciar e por que muitas famílias se confundem</h3>
+            <p class="card-excerpt">Entenda as principais diferenças e semelhanças entre autismo e TDAH, e quando buscar avaliação especializada.</p>
+            <a class="card-link" href="https://www.ocentroeste.com.br/2026/03/autismo-ou-tdah-como-diferenciar-e-por.html" target="_blank">
+              Leia o artigo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <article class="article-card" data-category="comportamento">
+        <div class="card-accent amber"></div>
+        <div class="card-inner">
+          <div class="card-icon bg-amber">🤔</div>
+          <div class="card-text">
+            <div class="card-meta">
+              <span class="card-category">Comportamento</span>
+              <span class="card-dot"></span>
+              <span class="card-date">Mar 2026</span>
+            </div>
+            <h3 class="card-title">Seu filho não obedece… ou não consegue? O que ninguém te explica sobre comportamento infantil</h3>
+            <p class="card-excerpt">Descubra por que muitas vezes o que parece desobediência pode ser uma dificuldade não identificada — e como responder de forma mais eficaz.</p>
+            <a class="card-link" href="https://www.ocentroeste.com.br/2026/03/seu-filho-nao-obedece-ou-nao-consegue-o.html" target="_blank">
+              Leia o artigo
+              <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <div class="side-widget">
+      <div class="side-widget-head"><div class="side-widget-title">Sobre a autora</div></div>
+      <div class="author-bio">
+        <div class="bio-avatar">🧠</div>
+        <div class="bio-name">Margareth Almeida</div>
+        <div class="bio-role">Neuropsicopedagoga<br>Especialista em TEA & TDAH</div>
+        <div class="bio-divider"></div>
+        <p class="bio-text">Escreve sobre neurodivergência, autismo e TDAH com foco em famílias e educadores — traduzindo ciência em orientação prática e acessível.</p>
       </div>
-    </article>
+    </div>
 
-    <article class="article-card card-c-red">
-      <div class="card-thumb"><div class="thumb-dots"></div><span class="thumb-emoji">⚡</span></div>
-      <div class="card-body">
-        <h3>TDAH ou Autismo: como diferenciar e por que muitas famílias se confundem</h3>
-        <p>Saiba quais são os sinais que ajudam a distinguir TDAH e autismo na infância e a importância do diagnóstico correto.</p>
-        <a class="card-btn" href="https://revistacreator.com.br/tdah-ou-autismo/" target="_blank">Leia mais <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <div class="side-widget">
+      <div class="side-widget-head"><div class="side-widget-title">Temas</div></div>
+      <div class="side-widget-body">
+        <div class="topics-list">
+          <div class="topic-row" onclick="filterArticles('tea')">
+            <span class="topic-name">TEA / Autismo</span>
+            <span class="topic-count">5</span>
+          </div>
+          <div class="topic-row" onclick="filterArticles('tdah')">
+            <span class="topic-name">TDAH</span>
+            <span class="topic-count">4</span>
+          </div>
+          <div class="topic-row" onclick="filterArticles('familia')">
+            <span class="topic-name">Família</span>
+            <span class="topic-count">3</span>
+          </div>
+          <div class="topic-row" onclick="filterArticles('desenvolvimento')">
+            <span class="topic-name">Desenvolvimento</span>
+            <span class="topic-count">3</span>
+          </div>
+          <div class="topic-row" onclick="filterArticles('comportamento')">
+            <span class="topic-name">Comportamento</span>
+            <span class="topic-count">2</span>
+          </div>
+        </div>
       </div>
-    </article>
+    </div>
 
-    <article class="article-card card-c-blue">
-      <div class="card-thumb"><div class="thumb-dots"></div><span class="thumb-emoji">🔍</span></div>
-      <div class="card-body">
-        <h3>Sinais de autismo e TDAH na infância que passam despercebidos</h3>
-        <p>Conheça os sinais sutis que podem indicar autismo ou TDAH e por que é importante estar atento desde cedo.</p>
-        <a class="card-btn" href="https://influencenow.com.br/sinais-de-autismo-na-infancia-e-de-tdah-na-infancia-que-passam-despercebidos-e-por-que-isso-importa/" target="_blank">Leia mais <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+    <div class="insta-widget">
+      <div class="insta-widget-title">Siga no Instagram</div>
+      <div class="insta-widget-desc">Conteúdo diário sobre neurodivergência e desenvolvimento infantil</div>
+      <a class="insta-btn" href="https://www.instagram.com/oCentroeste" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        @oCentroeste
+      </a>
+    </div>
+
+    <div class="side-widget">
+      <div class="side-widget-head"><div class="side-widget-title">Mais lidos</div></div>
+      <div class="side-widget-body" style="padding-bottom: 0.5rem;">
+        <div class="popular-list">
+          <a class="popular-item" href="https://influencenow.com.br/sinais-de-autismo-na-infancia-e-de-tdah-na-infancia-que-passam-despercebidos-e-por-que-isso-importa/" target="_blank">
+            <span class="popular-num">01</span>
+            <span class="popular-title">Sinais de autismo e TDAH que passam despercebidos</span>
+          </a>
+          <a class="popular-item" href="https://conexaoceo.com.br/por-que-tantos-pais-sentem-uma-tristeza-intensa-ao-receber-o-diagnostico-de-tea-do-filho/" target="_blank">
+            <span class="popular-num">02</span>
+            <span class="popular-title">Por que pais sentem tristeza ao receber o diagnóstico de TEA</span>
+          </a>
+          <a class="popular-item" href="https://revistacreator.com.br/tdah-ou-autismo/" target="_blank">
+            <span class="popular-num">03</span>
+            <span class="popular-title">TDAH ou Autismo: como diferenciar</span>
+          </a>
+          <a class="popular-item" href="https://www.ocentroeste.com.br/2026/04/o-papel-da-familia-no-desenvolvimento.html" target="_blank">
+            <span class="popular-num">04</span>
+            <span class="popular-title">O papel da família no desenvolvimento com TEA</span>
+          </a>
+        </div>
       </div>
-    </article>
+    </div>
 
-    <article class="article-card card-c-green">
-      <div class="card-thumb"><div class="thumb-dots"></div><span class="thumb-emoji">💙</span></div>
-      <div class="card-body">
-        <h3>Por que tantos pais sentem uma tristeza intensa ao receber o diagnóstico de TEA do filho</h3>
-        <p>Reflexões sobre o impacto emocional do diagnóstico e como lidar com essa fase de forma saudável.</p>
-        <a class="card-btn" href="https://conexaoceo.com.br/por-que-tantos-pais-sentem-uma-tristeza-intensa-ao-receber-o-diagnostico-de-tea-do-filho/" target="_blank">Leia mais <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-      </div>
-    </article>
-
-    <article class="article-card card-c-purple">
-      <div class="card-thumb"><div class="thumb-dots"></div><span class="thumb-emoji">🎮</span></div>
-      <div class="card-body">
-        <h3>Brincar também é inclusão: por que nem todo brinquedo serve para toda criança</h3>
-        <p>Como adaptar brincadeiras e brinquedos para crianças neurodivergentes, promovendo inclusão e diversão.</p>
-        <a class="card-btn" href="https://revistaimprensabrasil.com.br/brincar-tambem-e-inclusao-por-que-nem-todo-brinquedo-serve-para-toda-crianca/" target="_blank">Leia mais <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-      </div>
-    </article>
-
-    <article class="article-card card-c-blue">
-      <div class="card-thumb"><div class="thumb-dots"></div><span class="thumb-emoji">🏠</span></div>
-      <div class="card-body">
-        <h3>Como criar um ambiente de brincar seguro e estimulante para crianças neurodivergentes</h3>
-        <p>Dicas práticas para montar espaços que respeitem as necessidades sensoriais e cognitivas das crianças.</p>
-        <a class="card-btn" href="https://revistacreator.com.br/como-criar-um-ambiente-de-brincar-seguro-e-estimulante-para-criancas-neurodivergentes/" target="_blank">Leia mais <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-      </div>
-    </article>
-
-    <article class="article-card card-c-red">
-      <div class="card-thumb"><div class="thumb-dots"></div><span class="thumb-emoji">🌈</span></div>
-      <div class="card-body">
-        <h3>Neurodivergência: o que é, como identificar e como lidar na infância</h3>
-        <p>Um guia completo sobre neurodivergência, seus tipos e como apoiar o desenvolvimento das crianças.</p>
-        <a class="card-btn" href="https://www.jornalimpactodegoias.com/2026/02/neurodivergencia-o-que-e-como.html" target="_blank">Leia mais <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-      </div>
-    </article>
-
-    <article class="article-card card-c-green">
-      <div class="card-thumb"><div class="thumb-dots"></div><span class="thumb-emoji">🧩</span></div>
-      <div class="card-body">
-        <h3>Autismo ou TDAH: como diferenciar e por que muitas famílias se confundem</h3>
-        <p>Entenda as principais diferenças e semelhanças entre autismo e TDAH, e quando buscar ajuda especializada.</p>
-        <a class="card-btn" href="https://www.ocentroeste.com.br/2026/03/autismo-ou-tdah-como-diferenciar-e-por.html" target="_blank">Leia mais <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-      </div>
-    </article>
-
-    <article class="article-card card-c-yellow">
-      <div class="card-thumb"><div class="thumb-dots"></div><span class="thumb-emoji">🤔</span></div>
-      <div class="card-body">
-        <h3>Seu filho não obedece… ou não consegue? O que ninguém te explica sobre comportamento infantil</h3>
-        <p>Descubra por que muitas vezes o que parece desobediência pode ser uma dificuldade não identificada.</p>
-        <a class="card-btn" href="https://www.ocentroeste.com.br/2026/03/seu-filho-nao-obedece-ou-nao-consegue-o.html" target="_blank">Leia mais <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-      </div>
-    </article>
-
-  </div>
-</main>
+  </aside>
+</div>
 
 <!-- ══ FOOTER ══ -->
 <footer>
-  <div class="footer-name">Margareth Almeida</div>
-  <div class="footer-title">Neuropsicopedagoga · TEA · TDAH · Neurodivergência</div>
-  <a class="insta-btn" href="https://www.instagram.com/oCentroeste" target="_blank">📸 Siga no Instagram · @oCentroeste</a>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-name">Margareth Almeida</div>
+      <div class="footer-role">Neuropsicopedagoga · TEA · TDAH · Neurodivergência</div>
+      <div class="footer-links-row">
+        <a class="footer-link" href="#artigos">Artigos</a>
+        <a class="footer-link" href="https://www.instagram.com/oCentroeste" target="_blank">Instagram</a>
+      </div>
+    </div>
+  </div>
   <div class="footer-copy">© 2026 Margareth Almeida — Todos os direitos reservados</div>
 </footer>
 
 <script>
-/* ═══ 1. CUSTOM CURSOR ═══ */
-const cur = document.getElementById('cursor');
-const trail = document.getElementById('cursor-trail');
-const CURSOR_COLS = ['#1D6FA4','#D94F4F','#F5C518','#4CAF7D','#8B5CF6'];
-let mx=0, my=0, tx=0, ty=0;
-
-document.addEventListener('mousemove', e => {
-  mx = e.clientX; my = e.clientY;
-  cur.style.left = mx + 'px';
-  cur.style.top  = my + 'px';
-  cur.style.background = CURSOR_COLS[Math.floor(Date.now()/600) % CURSOR_COLS.length];
-});
-(function animTrail(){
-  tx += (mx-tx)*0.12; ty += (my-ty)*0.12;
-  trail.style.left = tx + 'px';
-  trail.style.top  = ty + 'px';
-  requestAnimationFrame(animTrail);
-})();
-
-/* ═══ 2. DINOSAURS ON CANVAS ═══ */
-(function(){
-  const cv = document.getElementById('bg-canvas');
-  const ctx = cv.getContext('2d');
-  let W, H;
-  const resize = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; };
-  resize();
-  window.addEventListener('resize', resize);
-
-  const DINO_COLS = ['#1D6FA4','#D94F4F','#F5C518','#4CAF7D','#8B5CF6','#3B9DD2'];
-
-  function drawRex(c, x, y, sc, col, a, flip) {
-    c.save();
-    c.globalAlpha = a;
-    c.translate(x, y);
-    c.scale(flip ? -sc : sc, sc);
-    c.fillStyle = col;
-    // body
-    c.beginPath(); c.ellipse(0,0,26,16,0,0,Math.PI*2); c.fill();
-    // neck
-    c.beginPath(); c.moveTo(18,-10); c.quadraticCurveTo(30,-22,30,-32); c.quadraticCurveTo(32,-20,22,-8); c.fill();
-    // head
-    c.beginPath(); c.ellipse(30,-36,14,10,-0.2,0,Math.PI*2); c.fill();
-    // eye
-    c.fillStyle='#fff'; c.beginPath(); c.ellipse(37,-39,3.5,3.5,0,0,Math.PI*2); c.fill();
-    c.fillStyle='#111'; c.beginPath(); c.ellipse(38,-39,1.8,1.8,0,0,Math.PI*2); c.fill();
-    // jaw
-    c.fillStyle=col; c.beginPath(); c.moveTo(22,-28); c.lineTo(46,-25); c.lineTo(44,-32); c.closePath(); c.fill();
-    c.fillStyle='#fff';
-    [40,36,32].forEach(tx=>{ c.beginPath(); c.moveTo(tx,-28); c.lineTo(tx+2,-25); c.lineTo(tx+4,-28); c.closePath(); c.fill(); });
-    // arm
-    c.fillStyle=col; c.beginPath(); c.moveTo(18,-4); c.lineTo(28,2); c.lineTo(24,8); c.closePath(); c.fill();
-    // tail
-    c.beginPath(); c.moveTo(-26,4); c.quadraticCurveTo(-54,18,-50,-12); c.quadraticCurveTo(-46,-20,-26,-4); c.fill();
-    // legs
-    [[-8,12],[8,12]].forEach(([lx])=>{
-      c.beginPath(); c.moveTo(lx,12); c.lineTo(lx-3,34); c.lineTo(lx+6,34); c.lineTo(lx+9,12); c.closePath(); c.fill();
-      c.beginPath(); c.moveTo(lx-3,34); c.lineTo(lx-8,36); c.lineTo(lx+10,36); c.lineTo(lx+6,34); c.closePath(); c.fill();
-    });
-    // highlight
-    c.fillStyle='rgba(255,255,255,0.13)'; c.beginPath(); c.ellipse(5,-2,10,6,-0.4,0,Math.PI*2); c.fill();
-    c.restore();
-  }
-
-  function drawBrachio(c, x, y, sc, col, a, flip) {
-    c.save(); c.globalAlpha=a; c.translate(x,y); c.scale(flip?-sc:sc,sc); c.fillStyle=col;
-    c.beginPath(); c.ellipse(0,0,32,18,0,0,Math.PI*2); c.fill();
-    c.beginPath(); c.moveTo(22,-8); c.quadraticCurveTo(28,-40,18,-65); c.quadraticCurveTo(10,-42,14,-8); c.fill();
-    c.beginPath(); c.ellipse(18,-70,10,7,0.3,0,Math.PI*2); c.fill();
-    c.fillStyle='#fff'; c.beginPath(); c.ellipse(23,-73,3,3,0,0,Math.PI*2); c.fill();
-    c.fillStyle='#111'; c.beginPath(); c.ellipse(24,-73,1.5,1.5,0,0,Math.PI*2); c.fill();
-    c.fillStyle=col;
-    c.beginPath(); c.moveTo(-32,4); c.quadraticCurveTo(-60,12,-52,-8); c.quadraticCurveTo(-48,-14,-30,-4); c.fill();
-    [[-18,14],[-6,14],[8,14],[20,14]].forEach(([lx])=>{
-      c.beginPath(); c.moveTo(lx,14); c.lineTo(lx-2,36); c.lineTo(lx+6,36); c.lineTo(lx+8,14); c.closePath(); c.fill();
-    });
-    c.fillStyle='rgba(255,255,255,0.12)'; c.beginPath(); c.ellipse(0,2,14,8,0,0,Math.PI*2); c.fill();
-    c.restore();
-  }
-
-  const SHAPES = [drawRex, drawBrachio, drawRex, drawRex, drawBrachio, drawRex];
-  const NUM = 18;
-
-  const dinos = Array.from({length:NUM},(_,i)=>({
-    x: Math.random()*1800, y: Math.random()*1200,
-    vx: (Math.random()-0.5)*0.35,
-    vy: -(0.25+Math.random()*0.5),
-    sc: 0.42+Math.random()*0.65,
-    a:  0.055+Math.random()*0.10,
-    flip: Math.random()>0.5,
-    col: DINO_COLS[i % DINO_COLS.length],
-    wob: Math.random()*Math.PI*2,
-    wobSpeed: 0.006+Math.random()*0.012,
-    rot: 0, rotSpeed: (Math.random()-0.5)*0.003,
-    shape: SHAPES[i % SHAPES.length],
-    pulse:0, pd:1
-  }));
-
-  (function loop(){
-    ctx.clearRect(0,0,W,H);
-    dinos.forEach(d=>{
-      d.wob += d.wobSpeed; d.rot += d.rotSpeed;
-      d.pulse += 0.018*d.pd; if(d.pulse>1||d.pulse<0) d.pd*=-1;
-      d.x += d.vx + Math.sin(d.wob)*0.28; d.y += d.vy;
-      if(d.y<-160){ d.y=H+100; d.x=Math.random()*W; }
-      if(d.x<-160) d.x=W+100;
-      if(d.x>W+160) d.x=-100;
-      ctx.save(); ctx.translate(d.x,d.y); ctx.rotate(d.rot);
-      d.shape(ctx,0,0,d.sc,d.col,d.a+d.pulse*0.03,d.flip);
-      ctx.restore();
-    });
-    requestAnimationFrame(loop);
-  })();
-})();
-
-/* ═══ 3. PUZZLE FLOAT PIECES ═══ */
-(function(){
-  const cont = document.getElementById('puzzle-container');
-  const cols = ['#1D6FA4','#D94F4F','#F5C518','#4CAF7D','#8B5CF6'];
-  const PIECE = `<svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><path d="M5,5 h15 q0,-8 5,-8 5,0 5,8 h15 v15 q8,0 8,5 0,5,-8,5 v15 h-15 q0,8,-5,8-5,0,-5,-8 h-15 v-15 q-8,0,-8,-5 0,-5,8,-5 z" fill="currentColor" opacity="0.85"/></svg>`;
-  for(let i=0;i<22;i++){
-    const el = document.createElement('div');
-    el.className = 'puzzle-float';
-    const size = 18+Math.random()*22;
-    const col  = cols[Math.floor(Math.random()*cols.length)];
-    el.style.cssText = `left:${Math.random()*100}vw;bottom:-60px;width:${size}px;height:${size}px;color:${col};animation-duration:${14+Math.random()*16}s;animation-delay:${Math.random()*18}s;`;
-    el.innerHTML = PIECE;
-    cont.appendChild(el);
-  }
-})();
-
-/* ═══ 4. CARD REVEAL ═══ */
-(function(){
+/* ── CARD REVEAL ── */
+(function() {
   const cards = document.querySelectorAll('.article-card');
-  const obs = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.add('visible'); obs.unobserve(e.target); }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
     });
-  },{threshold:0.08});
-  cards.forEach((c,i)=>{ c.style.transitionDelay=`${i*0.06}s`; obs.observe(c); });
-})();
-
-/* ═══ 5. CURSOR SPARKS ═══ */
-(function(){
-  const COLS=['#1D6FA4','#D94F4F','#F5C518','#4CAF7D','#8B5CF6'];
-  let last=0;
-  document.addEventListener('mousemove',e=>{
-    const now=Date.now(); if(now-last<40) return; last=now;
-    const dot=document.createElement('div');
-    const c=COLS[Math.floor(Math.random()*COLS.length)];
-    const s=5+Math.random()*7;
-    dot.style.cssText=`position:fixed;left:${e.clientX}px;top:${e.clientY}px;width:${s}px;height:${s}px;border-radius:50%;background:${c};pointer-events:none;z-index:9990;opacity:0.75;transform:translate(-50%,-50%);transition:opacity 0.55s,transform 0.55s;`;
-    document.body.appendChild(dot);
-    requestAnimationFrame(()=>{ dot.style.opacity='0'; dot.style.transform='translate(-50%,-50%) scale(2.5)'; });
-    setTimeout(()=>dot.remove(), 600);
+  }, { threshold: 0.06 });
+  cards.forEach((c, i) => {
+    c.style.transitionDelay = (i * 0.055) + 's';
+    obs.observe(c);
   });
 })();
+
+/* ── FILTER TABS ── */
+const tabs = document.querySelectorAll('.filter-tab');
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    filterArticles(tab.dataset.filter);
+  });
+});
+
+function filterArticles(filter) {
+  const cards = document.querySelectorAll('.article-card');
+  cards.forEach(card => {
+    const cats = card.dataset.category || '';
+    if (filter === 'todos' || cats.includes(filter)) {
+      card.style.display = 'flex';
+      setTimeout(() => card.classList.add('visible'), 10);
+    } else {
+      card.classList.remove('visible');
+      card.style.display = 'none';
+    }
+  });
+
+  tabs.forEach(t => {
+    if (t.dataset.filter === filter) t.classList.add('active');
+    else t.classList.remove('active');
+  });
+}
+
+/* ── SMOOTH NAV ── */
+document.querySelectorAll('nav a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const el = document.querySelector(a.getAttribute('href'));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
 </script>
+
 </body>
 </html>
