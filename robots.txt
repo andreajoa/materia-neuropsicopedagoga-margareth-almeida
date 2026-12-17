@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://materia-neuropsicopedagoga.neuromargareth.com.br/sitemap.xml
